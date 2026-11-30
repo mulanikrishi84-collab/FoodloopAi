@@ -1,0 +1,312 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FoodLoop AI — Good Food, Second Life</title>
+<meta name="description" content="FoodLoop AI connects surplus food donors with organisations through intelligent food redistribution matching.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--forest:#24451e;--deep:#193719;--lime:#dafa79;--cream:#f8f8ef;--green:#668b43;--text:#263b25;--muted:#84907d;--line:#e8ecdf}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text)}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.hero{min-height:690px;background:radial-gradient(ellipse at 50% 45%,#527331,#294c22 52%,#193719);color:white;position:relative;overflow:hidden;padding:24px 6% 0}
+.nav{max-width:1250px;margin:auto;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:3}
+.brand{font-size:14px;font-weight:800;letter-spacing:1.5px;color:var(--lime);display:flex;align-items:center;gap:9px}
+.brand-icon{background:var(--lime);color:var(--forest);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:18px}
+.navlinks{display:flex;gap:30px}
+.navlinks a{color:#e4ecd9;text-decoration:none;font-size:12px}
+.navlinks a:hover{color:var(--lime)}
+.pillbtn{border:0;background:var(--lime);color:var(--forest);border-radius:30px;padding:12px 22px;font-weight:800;font-size:11px}
+.hero-content{text-align:center;position:relative;z-index:2;padding:85px 10px 0}
+.eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#d8eca8;font-weight:700}
+h1{font:500 clamp(48px,7vw,82px)/.98 'Playfair Display',serif;letter-spacing:-2px;margin:20px auto;max-width:850px}
+h1 em{font-style:normal;color:var(--lime)}
+.hero-content p{color:#e1e9d8;font-size:14px;line-height:1.8;max-width:470px;margin:0 auto 25px}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.lightbtn,.outlinebtn{border-radius:30px;padding:13px 23px;font-size:11px;font-weight:800}
+.lightbtn{background:#f8f8ef;border:0;color:#294323}
+.outlinebtn{background:transparent;border:1px solid #b5c8a5;color:white}
+.produce{position:absolute;width:25%;height:310px;bottom:80px;object-fit:cover;opacity:.84;mask-image:linear-gradient(to bottom,#000 65%,transparent)}
+.produce.left{left:-3%;border-radius:0 50% 0 0}
+.produce.right{right:-3%;border-radius:50% 0 0 0}
+.preview{position:relative;z-index:3;max-width:950px;margin:55px auto -140px;background:white;border:7px solid #eeeee4;border-bottom:0;border-radius:17px 17px 0 0;box-shadow:0 20px 70px #10281480;display:grid;grid-template-columns:140px 1fr 160px;overflow:hidden;color:var(--text);min-height:260px;animation:float 5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.pside,.pright{background:#fafbf5;padding:17px 12px;border-right:1px solid var(--line)}
+.pright{border:0;border-left:1px solid var(--line)}
+.plogo{font-size:9px;font-weight:800;color:var(--green);margin-bottom:20px}
+.pitem{font-size:8px;color:#87917d;padding:8px 5px}
+.pitem.active{background:#eaf2dd;color:#46662f;border-radius:5px}
+.pmain{padding:19px}
+.ptitle{font-size:11px;font-weight:800;margin-bottom:12px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.metric{background:#f0f4e8;border:1px solid #e5ebdc;border-radius:6px;padding:11px}
+.metric small{font-size:7px;color:#83907a}
+.metric b{display:block;font-size:17px;margin-top:5px}
+.pmain table{width:100%;font-size:8px;border-collapse:collapse;margin-top:15px}
+.pmain td,.pmain th{text-align:left;padding:8px 5px;border-bottom:1px solid #edf0e8}
+.pmain th{color:#87917d;font-weight:500}
+.pright img{width:100%;height:75px;object-fit:cover;border-radius:6px}
+.pright b{display:block;font-size:9px;margin:8px 0}
+.pright p{font-size:8px;color:var(--muted)}
+.section{max-width:1200px;margin:auto;padding:190px 6% 65px}
+.sectionhead{text-align:center;max-width:650px;margin:0 auto 35px}
+.kicker{color:#77954f;font-size:10px;letter-spacing:2px;font-weight:800;text-transform:uppercase}
+h2{font:500 clamp(32px,4vw,48px)/1.1 'Playfair Display',serif;margin:12px 0}
+.sub{font-size:13px;color:var(--muted);line-height:1.8}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.step{background:white;border:1px solid var(--line);border-radius:15px;padding:23px;transition:.3s}
+.step:hover{transform:translateY(-6px);box-shadow:0 15px 30px #263b2512}
+.stepnum{width:36px;height:36px;border-radius:11px;background:#eaf2dd;color:#547b36;display:grid;place-items:center;font-weight:800}
+.step h3{font-size:14px;margin:17px 0 8px}
+.step p{font-size:11px;line-height:1.8;color:var(--muted)}
+.impact{margin-top:65px;background:#eaf0dc;padding:32px;border-radius:18px;display:grid;grid-template-columns:1.2fr repeat(3,1fr);align-items:center;gap:15px}
+.impact strong{font:500 32px 'Playfair Display',serif;color:#527638;display:block}
+.impact small{font-size:10px;color:#7a876f}
+.footer{background:var(--deep);color:white;padding:30px 6%;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:10px}
+.footer span{color:#c3d1b5}
+.app{display:none;background:#f7f8f1;min-height:100vh}
+.appnav{height:68px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:5}
+.appnav .brand{color:var(--forest)}
+.appnav select{border:1px solid var(--line);padding:9px;border-radius:20px;background:white;font-size:11px}
+.back{border:1px solid var(--line);background:white;padding:9px 13px;border-radius:20px;font-size:10px}
+.appbody{max-width:1180px;margin:auto;padding:32px 5% 70px}
+.apphead{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:22px}
+.apphead h2{font-size:30px;margin:0}
+.apphead p{font-size:11px;color:var(--muted);margin-top:5px}
+.primary{background:var(--forest);color:white;border:0;border-radius:8px;padding:12px 16px;font-size:11px;font-weight:700}
+.primary:hover{background:#3b6531}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.stat,.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:18px}
+.stat label{font-size:10px;color:var(--muted)}
+.stat strong{display:block;font:500 28px 'Playfair Display',serif;margin:8px 0;color:#3e622f}
+.stat small{font-size:9px;color:#829b65}
+.columns{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
+.panel{margin-bottom:14px}
+.panel h3{font-size:14px;margin-bottom:13px}
+.rowitem{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #f0f1eb}
+.rowitem:last-child{border:0}
+.food{font-size:11px;font-weight:700}
+.meta{font-size:9px;color:var(--muted);margin-top:4px}
+.status{font-size:8px;padding:5px 9px;border-radius:20px;background:#edf4e5;color:#53753c;white-space:nowrap}
+.status.pending{background:#fff3df;color:#a36a21}
+.status.complete{background:#e3f2ed;color:#32765d}
+.notice{background:#f0f5e7;color:#5d7546;padding:12px;border-radius:9px;font-size:10px;line-height:1.7;margin:10px 0}
+.bar{height:7px;background:#edf0e8;border-radius:20px;overflow:hidden;margin:8px 0 13px}
+.bar i{display:block;height:100%;background:#8cac5a}
+.form{display:none}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.field label{display:block;font-size:10px;font-weight:700;margin-bottom:6px;color:#586750}
+.field input,.field select{width:100%;border:1px solid #e0e6d8;border-radius:8px;padding:11px;background:#fcfdf9;font-size:11px}
+.field.full{grid-column:1/-1}
+.formactions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.secondary{border:1px solid var(--line);background:white;padding:9px 12px;border-radius:8px;font-size:10px}
+.match{border:1px solid var(--line);border-radius:11px;padding:14px;margin:10px 0}
+.matchtop{display:flex;justify-content:space-between;align-items:center}
+.score{font:500 25px 'Playfair Display',serif;color:#527a34}
+.reason{font-size:9px;color:#7e8977;line-height:1.8;margin-top:7px}
+.toast{position:fixed;bottom:20px;right:20px;background:#244321;color:white;padding:13px 18px;border-radius:10px;font-size:11px;z-index:20;box-shadow:0 10px 30px #0002}
+.hidden{display:none!important}
+.reveal{opacity:0;transform:translateY(20px);transition:.7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:760px){
+ .hero{min-height:640px;padding-left:4%;padding-right:4%}
+ .navlinks{display:none}
+ .hero-content{padding-top:85px}
+ .produce{width:32%;height:210px;bottom:75px}
+ .preview{grid-template-columns:80px 1fr;margin-top:45px;min-height:220px}
+ .pright{display:none}
+ .pside{padding:12px 6px}
+ .pmain{padding:12px 8px}
+ .metric{padding:7px}
+ .metric b{font-size:13px}
+ .section{padding:165px 5% 45px}
+ .steps{grid-template-columns:1fr 1fr}
+ .impact{grid-template-columns:1fr 1fr}
+ .cards{grid-template-columns:1fr 1fr}
+ .columns{grid-template-columns:1fr}
+ .appbody{padding:22px 4%}
+}
+@media(max-width:420px){.steps{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}h1{letter-spacing:-1px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="landing">
+<section class="hero" id="home">
+<img class="produce left" src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=700&auto=format&fit=crop&q=85" alt="Fresh vegetables">
+<img class="produce right" src="https://images.unsplash.com/photo-1547592180-85f173990554?w=700&auto=format&fit=crop&q=85" alt="Fresh produce">
+<nav class="nav">
+<div class="brand"><span class="brand-icon">✳</span> FOODLOOP AI</div>
+<div class="navlinks"><a href="#home">Home</a><a href="#how">How it works</a><a href="#impact">Impact</a><a href="#about">About</a></div>
+<button class="pillbtn" onclick="openApp('donor')">Get Started ↗</button>
+</nav>
+<div class="hero-content">
+<div class="eyebrow">A smarter way to share good food</div>
+<h1>Give food a<br><em>second life.</em></h1>
+<p>Connecting surplus food with communities that need it through intelligent matching. Keep more by giving more.</p>
+<div class="actions">
+<button class="pillbtn" onclick="openApp('donor')">Donate food ↗</button>
+<button class="lightbtn" onclick="openApp('ngo')">Find food</button>
+<button class="outlinebtn" onclick="openApp('admin')">Dashboard tour</button>
+</div>
+</div>
+<div class="preview">
+<aside class="pside"><div class="plogo">✳ FOODLOOP</div><div class="pitem active">◫ Overview</div><div class="pitem">＋ Donations</div><div class="pitem">⌖ Find NGOs</div><div class="pitem">◷ Tracking</div></aside>
+<div class="pmain">
+<div class="ptitle">Your impact at a glance <span style="float:right;color:#7b9859;font-size:8px">DEMO DATA</span></div>
+<div class="metrics"><div class="metric"><small>Meals listed</small><b>1,260</b></div><div class="metric"><small>Food rescued</small><b>₹28.5k</b></div><div class="metric"><small>Partner NGOs</small><b>18</b></div></div>
+<div class="ptitle" style="margin-top:18px">Recent donations</div>
+<table><tr><th>Food item</th><th>Quantity</th><th>Status</th></tr><tr><td>Fresh meal boxes</td><td>50 boxes</td><td>Matched</td></tr><tr><td>Vegetable baskets</td><td>12 kg</td><td>Available</td></tr><tr><td>Bakery surplus</td><td>30 packs</td><td>Collected</td></tr></table>
+</div>
+<aside class="pright"><div style="font-size:9px;font-weight:800;margin-bottom:8px">Top AI match</div><img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=300&auto=format&fit=crop&q=80" alt="Food donation"><b>Community Food Hub</b><p>2.4 km away · Demo partner</p></aside>
+</div>
+</section>
+
+<section class="section" id="how">
+<div class="sectionhead reveal"><div class="kicker">A little food. A big difference.</div><h2>From extra to essential.</h2><p class="sub">A simple, thoughtful way to make sure good food finds the people who need it. FoodLoop brings donors and local organisations together.</p></div>
+<div class="steps">
+<div class="step reveal"><div class="stepnum">01</div><h3>List your surplus</h3><p>Donors add food details, quantity, pickup location and collection deadline.</p></div>
+<div class="step reveal"><div class="stepnum">02</div><h3>AI finds the fit</h3><p>Our matching engine evaluates distance, capacity, urgency and compatibility.</p></div>
+<div class="step reveal"><div class="stepnum">03</div><h3>Connect & collect</h3><p>Suitable NGOs receive ranked recommendations and can accept a donation.</p></div>
+<div class="step reveal"><div class="stepnum">04</div><h3>Close the loop</h3><p>Track the donation journey and see your contribution to the community.</p></div>
+</div>
+<div class="impact reveal" id="impact">
+<div><div class="kicker">Our impact</div><h2 style="font-size:27px">Better food futures.</h2><small>Illustrative demo figures</small></div>
+<div><strong>1,260+</strong><small>Meals listed</small></div>
+<div><strong>18</strong><small>Demo NGO partners</small></div>
+<div><strong>92%</strong><small>Illustrative match rate</small></div>
+</div>
+<div class="sectionhead reveal" id="about" style="margin-top:65px;margin-bottom:0"><div class="kicker">FoodLoop AI</div><h2>Good food should go further.</h2><p class="sub">An academic AI prototype exploring how intelligent matching and transparent decision-making can help reduce avoidable food waste. Sample organisations and activity are simulated.</p><button class="pillbtn" style="margin-top:18px" onclick="openApp('donor')">Try the live demo ↗</button></div>
+</section>
+<footer class="footer"><div class="brand"><span class="brand-icon">✳</span> FOODLOOP AI</div><span>Good food deserves a second chance.</span><span>Academic demonstration prototype · 2026</span></footer>
+</div>
+
+<section class="app" id="application">
+<nav class="appnav">
+<div class="brand"><span class="brand-icon">✳</span> FOODLOOP AI</div>
+<div style="display:flex;gap:9px;align-items:center"><span class="status">● DEMO MODE</span><select id="role" onchange="changeRole()"><option value="donor">Donor view</option><option value="ngo">NGO view</option><option value="admin">Admin view</option></select><button class="back" onclick="goHome()">← Website</button></div>
+</nav>
+<div class="appbody">
+<div class="apphead"><div><h2 id="title">Donor overview</h2><p id="subtitle">Manage surplus food and discover your best matches.</p></div><button class="primary" id="mainAction" onclick="showForm()">＋ Add donation</button></div>
+<div class="cards" id="stats"></div>
+<div class="panel form" id="donationForm">
+<h3>List surplus food</h3>
+<div class="formgrid">
+<div class="field"><label>Food name *</label><input id="food" placeholder="Fresh vegetable meal boxes"></div>
+<div class="field"><label>Food category *</label><select id="category"><option>Prepared meals</option><option>Vegetables</option><option>Fruits</option><option>Bakery</option><option>Packaged food</option><option>Dairy</option></select></div>
+<div class="field"><label>Quantity *</label><input id="quantity" type="number" min="1" placeholder="50"></div>
+<div class="field"><label>Unit</label><select id="unit"><option>meal boxes</option><option>kg</option><option>packs</option><option>litres</option></select></div>
+<div class="field"><label>Collection deadline *</label><input id="deadline" type="datetime-local"></div>
+<div class="field"><label>Pickup location *</label><input id="location" placeholder="Central Market, Demo City"></div>
+<div class="field"><label>Storage condition</label><select id="storage"><option>Properly stored</option><option>Refrigerated</option><option>Room temperature</option><option>Unknown</option></select></div>
+<div class="field"><label>Preparation time</label><input id="prepared" type="datetime-local"></div>
+</div>
+<div class="notice">Matching scores are decision-support estimates. Donors remain responsible for ensuring food is safe, properly stored and suitable for donation.</div>
+<div class="formactions"><button class="secondary" onclick="hideForm()">Cancel</button><button class="primary" onclick="createDonation()">Save & find matches ↗</button></div>
+</div>
+<div class="columns">
+<div class="panel"><h3 id="listTitle">Your recent donations</h3><div id="donations"></div></div>
+<div class="panel"><h3 id="sideTitle">AI matching insights</h3><div id="side"></div></div>
+</div>
+<div class="panel"><h3>✳ AI recommended matches</h3><p class="sub" style="font-size:10px">Transparent ranking based on distance, capacity, deadline, category and availability.</p><div id="matches"><div class="notice">Select a donation and run AI matching to see ranked NGO recommendations.</div></div></div>
+<div class="panel"><h3>Recent activity</h3><div id="activity" class="sub" style="font-size:10px"></div></div>
+</div>
+</section>
+<div id="toast" class="toast hidden"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const initial=[
+{id:1,food:"Fresh vegetable meal boxes",category:"Prepared meals",qty:50,unit:"meal boxes",deadline:new Date(Date.now()+3*3600000).toISOString(),location:"Central Market, Demo City",storage:"Properly stored",status:"Available"},
+{id:2,food:"Seasonal fruit baskets",category:"Fruits",qty:18,unit:"kg",deadline:new Date(Date.now()+5*3600000).toISOString(),location:"Green Street, Demo City",storage:"Refrigerated",status:"Matched",ngo:"Hope Kitchen Network"},
+{id:3,food:"Fresh bakery packs",category:"Bakery",qty:30,unit:"packs",deadline:new Date(Date.now()+8*3600000).toISOString(),location:"North Avenue, Demo City",storage:"Properly stored",status:"Collected"}
+];
+const ngos=[
+{name:"Community Food Hub",distance:2.4,capacity:70,categories:["Prepared meals","Vegetables","Fruits"],available:true,eta:25},
+{name:"Hope Kitchen Network",distance:4.8,capacity:120,categories:["Prepared meals","Bakery","Packaged food"],available:true,eta:40},
+{name:"Green Plate Foundation",distance:1.2,capacity:20,categories:["Vegetables","Fruits"],available:true,eta:18},
+{name:"Neighbourhood Care Centre",distance:3.1,capacity:55,categories:["Prepared meals","Dairy","Bakery"],available:false,eta:35},
+{name:"Open Table Initiative",distance:6.2,capacity:200,categories:["Prepared meals","Fruits","Packaged food"],available:true,eta:50}
+];
+let donations;
+try{donations=JSON.parse(localStorage.getItem("foodloop_donations"))||initial}catch(e){donations=initial}
+let role="donor",activeId=null,matches=[],activity=["Demo workspace loaded. Sample data is fictional."];
+function save(){localStorage.setItem("foodloop_donations",JSON.stringify(donations))}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function toast(msg){$("toast").textContent=msg;$("toast").classList.remove("hidden");setTimeout(()=>$("toast").classList.add("hidden"),2600)}
+function openApp(r){$("landing").style.display="none";$("application").style.display="block";role=r;$("role").value=r;render();window.scrollTo(0,0)}
+function goHome(){$("application").style.display="none";$("landing").style.display="block";window.scrollTo({top:0,behavior:"smooth"})}
+function changeRole(){role=$("role").value;render()}
+function showForm(){$("donationForm").style.display="block";$("donationForm").scrollIntoView({behavior:"smooth",block:"center"})}
+function hideForm(){$("donationForm").style.display="none"}
+function remaining(d){let m=Math.max(0,Math.round((new Date(d)-Date.now())/60000));return m<60?m+" min":Math.floor(m/60)+"h "+m%60+"m"}
+function activeQty(){return donations.find(d=>d.id===activeId)?.qty||0}
+function calculate(n,d){
+const mins=(new Date(d.deadline)-Date.now())/60000;
+const distance=Math.round(Math.max(0,1-n.distance/12)*25);
+const capacity=Math.round(Math.min(1,n.capacity/Math.max(1,d.qty))*20);
+const urgency=n.eta<=mins?25:0;
+const category=n.categories.includes(d.category)?15:0;
+const availability=n.available?15:0;
+const eligible=n.available&&n.capacity>=d.qty&&n.eta<=mins&&n.categories.includes(d.category);
+return {total:distance+capacity+urgency+category+availability,distance,capacity,urgency,category,availability,eligible};
+}
+function runMatch(id){
+const d=donations.find(x=>x.id===id);if(!d)return;
+activeId=id;
+matches=ngos.map(n=>({ngo:n,...calculate(n,d)})).filter(x=>x.eligible).sort((a,b)=>b.total-a.total);
+activity.unshift("AI matching completed for "+d.food+". "+matches.length+" eligible NGO(s) found.");
+renderMatches();render();
+}
+function renderMatches(){
+const box=$("matches");
+if(!matches.length){box.innerHTML='<div class="notice">No eligible NGO meets all the conditions. Try a different deadline, quantity or category. The system will not recommend an ineligible recipient.</div>';return}
+box.innerHTML=matches.map((m,i)=>`<div class="match"><div class="matchtop"><div><b style="font-size:11px">${i===0?"✳ Best match · ":""}${safe(m.ngo.name)}</b><div class="meta">${m.ngo.distance} km away · ${m.ngo.eta} min estimated travel · Capacity ${m.ngo.capacity}</div></div><div class="score">${m.total}<small style="font:10px 'DM Sans'">/100</small></div></div><div class="bar"><i style="width:${m.total}%"></i></div><div class="reason">Distance ${m.distance}/25 · Capacity ${m.capacity}/20 · Deadline ${m.urgency}/25 · Category ${m.category}/15 · Availability ${m.availability}/15</div><div class="reason">Eligible because this NGO has sufficient capacity, accepts this food category, is available and has enough collection time.</div><button class="primary" style="margin-top:10px" onclick="acceptMatch('${safe(m.ngo.name)}')">Select this NGO ↗</button></div>`).join("");
+}
+function acceptMatch(name){
+const d=donations.find(x=>x.id===activeId);if(!d)return;
+d.status="Matched";d.ngo=name;save();activity.unshift("Donation "+d.food+" matched with "+name+".");toast("Demo match selected: "+name);render();
+}
+function completeDonation(id){
+const d=donations.find(x=>x.id===id);if(!d)return;
+d.status="Collected";save();activity.unshift("Collection marked complete: "+d.food);toast("Donation marked as collected.");render();
+}
+function createDonation(){
+const food=$("food").value.trim(),qty=Number($("quantity").value),deadline=$("deadline").value,location=$("location").value.trim();
+if(!food||!qty||qty<1||!deadline||!location){toast("Please complete all required fields.");return}
+if(new Date(deadline)<=new Date()){toast("Choose a future collection deadline.");return}
+const d={id:Date.now(),food,category:$("category").value,qty,unit:$("unit").value,deadline:new Date(deadline).toISOString(),location,storage:$("storage").value,status:"Available"};
+donations.unshift(d);save();activeId=d.id;hideForm();runMatch(d.id);
+$("food").value="";$("quantity").value="";$("deadline").value="";$("location").value="";
+toast("Donation saved. AI analysis completed.");
+}
+function render(){
+const donor=role==="donor",ngo=role==="ngo",admin=role==="admin";
+$("title").textContent=donor?"Donor overview":ngo?"NGO food opportunities":"Platform overview";
+$("subtitle").textContent=donor?"Manage surplus food and discover your best matches.":ngo?"Discover suitable donations and manage collections.":"Monitor donation activity and matching performance.";
+$("mainAction").textContent=donor?"＋ Add donation":ngo?"Browse available food":"Run demo matching";
+$("mainAction").onclick=donor?showForm:ngo?()=>toast("Showing all available demo donations."):()=>{let d=donations.find(x=>x.status==="Available");if(d)runMatch(d.id)};
+const completed=donations.filter(d=>d.status==="Collected").length,matched=donations.filter(d=>d.status==="Matched").length,available=donations.filter(d=>d.status==="Available").length;
+const stats=donor?[["Food listings",donations.length,"Across demo account"],["Available",available,"Awaiting a match"],["Matched",matched,"Recipient selected"],["Collected",completed,"Completed pickups"]]:ngo?[["Available listings",available,"Open opportunities"],["Matched",matched,"Assigned"],["Collected",completed,"Completed"],["Food categories",6,"Demo categories"]]:[["Total donations",donations.length,"Demo records"],["Available",available,"Open listings"],["Matched",matched,"Assigned"],["Collected",completed,"Completed"]];
+$("stats").innerHTML=stats.map(s=>`<div class="stat"><label>${s[0]}</label><strong>${s[1]}</strong><small>${s[2]}</small></div>`).join("");
+$("listTitle").textContent=ngo?"Available food donations":admin?"Recent platform donations":"Your recent donations";
+const shown=ngo?donations.filter(d=>d.status==="Available"):donations;
+$("donations").innerHTML=shown.length?shown.map(d=>`<div class="rowitem"><div><div class="food">${safe(d.food)}</div><div class="meta">${d.qty} ${safe(d.unit)} · ${safe(d.location)} · ${remaining(d.deadline)} left</div>${d.ngo?`<div class="meta">Recipient: ${safe(d.ngo)}</div>`:""}</div><div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><span class="status ${d.status==="Available"?"pending":d.status==="Collected"?"complete":""}">${d.status}</span><button class="secondary" onclick="runMatch(${d.id})">AI match</button>${d.status!=="Collected"?`<button class="secondary" onclick="completeDonation(${d.id})">Complete</button>`:""}</div></div>`).join(""):'<p class="sub">No available donations right now.</p>';
+$("sideTitle").textContent=donor?"Matching engine status":ngo?"Organisation overview":"Platform health";
+$("side").innerHTML=donor?`<div class="notice">✳ <b>Explainable AI matching</b><br>Each eligible NGO is ranked using five weighted factors. Hard eligibility checks exclude unsuitable recipients.</div>${[["Distance",25],["Capacity",20],["Deadline feasibility",25],["Category fit",15],["Availability",15]].map(x=>`<div style="font-size:9px;display:flex;justify-content:space-between"><span>${x[0]}</span><b>${x[1]}%</b></div><div class="bar"><i style="width:${x[1]*4}%"></i></div>`).join("")}`:ngo?'<div class="notice">Review available food, run AI analysis and select suitable donations. Sample NGO account.</div><b>Community partner</b><p class="meta">Fictional demonstration organisation</p>':'<div class="notice">Fictional demonstration data. Switch roles to test donor and NGO workflows.</div><p class="meta" style="line-height:2.2">✓ Donation listings<br>✓ Explainable ranking engine<br>✓ Eligibility filters<br>✓ Collection status updates<br>✓ Dashboard recalculation</p>';
+$("matches").innerHTML=matches.length?"":'<div class="notice">Select a donation and run AI matching to see eligible NGO recommendations.</div>';
+if(matches.length)renderMatches();
+$("activity").innerHTML=activity.slice(0,6).map(a=>`<div class="rowitem"><span>${safe(a)}</span><span class="status">Demo</span></div>`).join("");
+}
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add("visible")}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+render();
+</script>
+</body>
+</html>
